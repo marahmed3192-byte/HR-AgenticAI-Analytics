@@ -30,6 +30,7 @@ GO
    Source: bronze.employee_data
    Target: silver.employee_data
    ========================================================= */
+DROP TABLE IF EXISTS silver.employee_data;
 
 SELECT
     EmpID,
@@ -105,6 +106,7 @@ FROM bronze.employee_data;
 GO
 
 -- Validate Silver Employee Master
+
 SELECT
     COUNT(*) AS Total_Records,
     COUNT(DISTINCT EmpID) AS Unique_Employees,
@@ -119,6 +121,7 @@ GO
    Source: bronze.employee_engagement_survey
    Target: silver.employee_engagement_survey
    ========================================================= */
+DROP TABLE IF EXISTS silver.employee_engagement_survey;
 
 SELECT
     CAST(s.Employee_ID AS INT) AS Employee_ID,
@@ -188,6 +191,7 @@ GO
    Source: bronze.recruitment_data
    Target: silver.recruitment_data
    ========================================================= */
+DROP TABLE IF EXISTS silver.recruitment_data;
 
 SELECT
     CAST(Applicant_ID AS INT) AS Applicant_ID,
@@ -280,6 +284,7 @@ GO
    Source: bronze.training_and_development_data
    Target: silver.training_and_development_data
    ========================================================= */
+DROP TABLE IF EXISTS silver.training_and_development_data;
 
 SELECT
     CAST(t.Employee_ID AS INT) AS Employee_ID,
